@@ -1,0 +1,4 @@
+interface:
+  display_name: "Develop AI Dev Verify 2"
+  short_description: "Apply this repository’s Next.js and TypeScript conventions"
+  default_prompt: "Use $develop-ai-dev-verify-2 to implement this change according to the repository conventions."

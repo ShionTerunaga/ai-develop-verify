@@ -1,0 +1,30 @@
+{
+  "name": "ai-dev-verify-2",
+  "version": "1.0.0",
+  "description": "Root commands for the Next.js application in app/",
+  "private": true,
+  "scripts": {
+    "install:app": "pnpm --dir app install",
+    "dev": "pnpm --dir app dev",
+    "build": "pnpm --dir app build",
+    "start": "pnpm --dir app start",
+    "lint": "pnpm --dir app lint",
+    "lint:fix": "pnpm --dir app lint:fix",
+    "format": "pnpm --dir app format",
+    "format:check": "pnpm --dir app format:check",
+    "typecheck": "pnpm --dir app typecheck",
+    "test": "pnpm --dir app test",
+    "test:watch": "pnpm --dir app test:watch",
+    "test:coverage": "pnpm --dir app test:coverage",
+    "storybook": "pnpm --dir app storybook",
+    "build:storybook": "pnpm --dir app build-storybook",
+    "audit:project": "python3 scripts/audit-project.py",
+    "check": "node scripts/check-project.mjs",
+    "check:fix": "node scripts/check-project.mjs --fix",
+    "check:build": "node scripts/check-project.mjs --build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.32.1"
+}
