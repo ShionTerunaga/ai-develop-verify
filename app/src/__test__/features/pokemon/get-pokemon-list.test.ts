@@ -1,14 +1,20 @@
-import { getPokemonList } from "@/features/pokemon";
-import { isSome } from "ts-utility-kit/option";
+import { getPokemonList } from "@/features/pokemon/service/get-pokemon-list";
+import { appConfig } from "@/shared/config/config";
+import { createNone, createSome, isSome } from "ts-utility-kit/option";
 import { isErr, isOk } from "ts-utility-kit/result";
 import { assert, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockFetch = vi.fn();
+const pokemonApiUrl = "https://pokeapi.co/api/v2/pokemon?limit=18&offset=0";
 
 describe("getPokemonList", () => {
     beforeEach(() => {
-        vi.clearAllMocks();
+        vi.restoreAllMocks();
+        mockFetch.mockReset();
         vi.stubGlobal("fetch", mockFetch);
+        vi.spyOn(appConfig, "pokemonApiUrl", "get").mockReturnValue(
+            createSome(pokemonApiUrl)
+        );
     });
 
     it("PokeAPIの一覧をforce-cacheで取得する", async () => {
@@ -36,10 +42,22 @@ describe("getPokemonList", () => {
         expect(result.value.value[0]?.imageUrl).toBe(
             "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
         );
-        expect(mockFetch).toHaveBeenCalledWith(
-            "https://pokeapi.co/api/v2/pokemon?limit=18&offset=0",
-            { cache: "force-cache" }
+        expect(mockFetch).toHaveBeenCalledWith(pokemonApiUrl, {
+            cache: "force-cache"
+        });
+    });
+
+    it("APIのURLを設定していない場合はerrorを返す", async () => {
+        vi.spyOn(appConfig, "pokemonApiUrl", "get").mockReturnValue(
+            createNone()
         );
+
+        const result = await getPokemonList();
+
+        assert(isErr(result));
+        expect(result.err.status).toBe(4040);
+        expect(result.err.message).toBe("APIのURLが設定されていません");
+        expect(mockFetch).not.toHaveBeenCalled();
     });
 
     it("レスポンスがschemaと一致しない場合はerrorを返す", async () => {
